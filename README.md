@@ -14,6 +14,35 @@ y del material comercial entregado.
 
 ---
 
+## Repositorio y preview en vivo
+
+- **Código (GitHub):** https://github.com/nfroimo/netcolor-total-tech-landing
+- **Preview funcionando (para abrir en el celular o compartir):**
+  https://nfroimo.github.io/netcolor-total-tech-landing/
+
+El preview de GitHub Pages se genera a partir de `master` con un `base` distinto
+(`/netcolor-total-tech-landing/` en vez de `/totaltech/`), publicado en la rama
+`gh-pages` — es sólo para visualizar el sitio, **no** es el build de producción.
+`vite.config.ts` sigue apuntando a `/totaltech/` para el deploy real en
+`elcoati.com.ar/totaltech/`.
+
+Para actualizar el preview después de nuevos cambios en `master`:
+
+```bash
+# 1) build con el base de GitHub Pages, en una carpeta aparte
+MSYS_NO_PATHCONV=1 npx vite build --base=/netcolor-total-tech-landing/ --outDir dist-pages
+
+# 2) publicar ese build en la rama gh-pages (usa un worktree para no tocar master)
+git worktree add --detach /tmp/gh-pages-worktree
+cd /tmp/gh-pages-worktree && git checkout --orphan gh-pages && git rm -rf . 
+cp -r ../../dist-pages/. . && touch .nojekyll
+git add -A && git commit -m "Preview build" && git push -f origin gh-pages
+cd - && git worktree remove /tmp/gh-pages-worktree --force
+```
+
+> Nota Windows/Git Bash: el `--base=/...` con barra inicial puede ser reescrito como
+> una ruta de Windows por MSYS; por eso el `MSYS_NO_PATHCONV=1` antes del comando.
+
 ## Requisitos
 
 | Herramienta | Uso | Obligatoria |
@@ -176,6 +205,19 @@ Ajustes hechos después de la primera entrega (ver `git log` para el detalle com
   (280–340 px de ancho según viewport). El layout lateral se sostiene hasta 900 px
   de ancho; por debajo, la tarjeta pasa a un bloque propio, centrado y separado
   del copy (`src/sections/Hero.css`).
+- **2026-09-12 — Repositorio en GitHub y preview público.** Se publicó el
+  código en https://github.com/nfroimo/netcolor-total-tech-landing (público) y
+  un build de preview navegable en
+  https://nfroimo.github.io/netcolor-total-tech-landing/ (rama `gh-pages`,
+  no es el build de producción — ver "Repositorio y preview en vivo" arriba).
+- **2026-09-12 — Revisión de seguridad.** Se encontró y quitó del repo un
+  archivo `.pyc` trackeado por error (`scripts/__pycache__/`) que embebía una
+  ruta local de Windows; se ignoran `__pycache__/` y `*.pyc` a futuro. Resto
+  de la revisión sin hallazgos: sin secretos/tokens/`.env`, `npm audit` sin
+  vulnerabilidades, links externos con `rel="noopener noreferrer"`, sin
+  `innerHTML`/`eval`, analítica sólo con IDs estáticos hacia dominios
+  oficiales (hoy desactivada). Se activaron las alertas de Dependabot del
+  repo, que estaban deshabilitadas.
 
 ## Accesibilidad y performance
 
