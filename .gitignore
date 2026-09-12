@@ -33,3 +33,7 @@ Thumbs.db
 
 # Config local del editor/agente
 .claude/
+
+# Bytecode de Python (compilado localmente, puede embeber rutas absolutas)
+__pycache__/
+*.pyc
