@@ -21,26 +21,8 @@ export const TECHNOLOGY = {
   title: 'No es pintura.',
   titleAccent: 'Es tecnología.',
   intro:
-    'Total Tech es un recubrimiento reflectivo e impermeable para techos y muros. Su formulación combina dióxido de titanio, polímeros elastoméricos y microesferas de EPS, que trabajan juntos sobre la superficie.',
-  pillars: [
-    {
-      key: 'reflexion',
-      title: 'Reflexión',
-      text: 'El dióxido de titanio forma una película reflectiva de los rayos infrarrojos.',
-    },
-    {
-      key: 'impermeabilidad',
-      title: 'Impermeabilidad',
-      text: 'Los polímeros elastoméricos forman una película elástica e impermeable.',
-    },
-    {
-      key: 'aislacion',
-      title: 'Aislación',
-      text: 'Las microesferas de EPS aportan aislación térmica gracias a su baja conductividad del calor.',
-    },
-  ],
-  note: 'Permite reducir hasta un 20 % la temperatura interior, generando mayor confort y ahorro de energía eléctrica.',
-  extras: ['Cobertura acústica', 'Efecto anticondensante', 'Alta resistencia a hongos y algas'],
+    'Total Tech es una membrana impermeable atérmica desarrollada para proteger tu casa y mejorar el confort durante todo el año.',
+  benefitsLabel: 'Seis razones. Un solo escudo.',
 } as const
 
 export type BenefitTone = 'yellow' | 'green' | 'blue' | 'orange' | 'red' | 'crimson'

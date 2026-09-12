@@ -144,7 +144,7 @@ src/
   styles/tokens.css        design tokens
   styles/global.css        reset, tipografía, botones, utilidades
   components/              Header, Reveal, Picture, VideoModal
-  sections/                Hero, Technology, Benefits, Application, Surfaces, TechnicalInfo, FinalCta, Footer
+  sections/                Hero, Technology (incluye los 6 beneficios), Application, Surfaces, TechnicalInfo, FinalCta, Footer
   hooks/                   useReducedMotion, useScrollTo, useLockBody
   utils/                   assets (rutas con base), analytics
 scripts/
