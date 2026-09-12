@@ -137,14 +137,16 @@
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
-/* ---- Card multimedia flotante ---- */
+/* ---- Card multimedia flotante ----
+   Tamaño definido por ANCHO (no por alto) para que sea predecible y compacto:
+   280px en desktop angosto/tablet grande, hasta 340px en desktop ancho. */
 .hero__card {
-  --card-h: clamp(340px, 52vh, 540px);
+  --card-w: clamp(280px, 15vw + 100px, 340px);
   grid-area: card;
-  align-self: end;
+  align-self: center;
   justify-self: end;
-  width: calc(var(--card-h) * 9 / 16 + 2 * 10px);
-  padding: 10px;
+  width: calc(var(--card-w) + 16px);
+  padding: 8px;
   border-radius: var(--r-card);
   background: var(--glass);
   border: 1px solid var(--glass-border);
@@ -172,10 +174,10 @@
 }
 .hero__video-play {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 44px;
-  height: 44px;
+  right: 10px;
+  bottom: 10px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--r-pill);
   display: grid;
   place-items: center;
@@ -190,7 +192,7 @@
 .hero__card-meta {
   display: grid;
   gap: 2px;
-  padding: 10px 6px 4px;
+  padding: 8px 4px 2px;
 }
 .hero__card-title {
   font-family: var(--font-display);
@@ -202,8 +204,11 @@
   color: var(--text-inverse-2);
 }
 
-/* ---- Responsive ---- */
-@media (max-width: 1023px) {
+/* ---- Responsive ----
+   El video se mantiene a la derecha mientras haya ancho suficiente para que la
+   columna de texto no se apriete (≥ 900px). Por debajo, pasa a una tarjeta
+   propia, centrada y separada del copy — nunca pegada a la izquierda. */
+@media (max-width: 899px) {
   .hero__content {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto;
@@ -211,11 +216,12 @@
       'copy'
       'card'
       'lead';
-    gap: var(--sp-6);
+    row-gap: clamp(1.75rem, 5vw, 2.75rem);
   }
   .hero__card {
-    --card-h: min(62vh, 520px);
-    justify-self: start;
+    --card-w: clamp(240px, 34vw, 300px);
+    align-self: auto;
+    justify-self: center;
   }
   .hero__copy {
     align-self: start;
@@ -239,9 +245,9 @@
     padding-bottom: var(--sp-6);
   }
   .hero__card {
-    --card-h: min(50vh, 420px);
+    --card-w: min(66vw, 280px);
     width: 100%;
-    max-width: calc(var(--card-h) * 9 / 16 + 20px);
+    max-width: calc(var(--card-w) + 16px);
     justify-self: center;
   }
   .hero__lead {
