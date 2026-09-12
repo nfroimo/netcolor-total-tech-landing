@@ -155,6 +155,28 @@ scripts/
 assets-source/             originales extraídos (fuente de los assets web)
 ```
 
+## Historial de cambios
+
+Ajustes hechos después de la primera entrega (ver `git log` para el detalle completo):
+
+- **2026-09-12 — Sección Tecnología simplificada.** Se quitó el texto de composición
+  química (dióxido de titanio, polímeros elastoméricos, microesferas de EPS) y los
+  tres bloques Reflexión / Impermeabilidad / Aislación — esa información técnica
+  queda sólo en la ficha PDF. En su lugar hay un mensaje comercial breve, y los
+  **seis beneficios** (antes en una sección aparte "Seis razones, un solo escudo")
+  se integraron como grilla dentro de esta misma sección para evitar la
+  duplicación (`src/sections/Technology.tsx`; se eliminó `Benefits.tsx`).
+- **2026-09-12 — Jerarquía pareja en el claim del hero.** "Más fresco en verano." y
+  "Más cálido en invierno." ahora tienen el mismo tamaño, peso y contraste (antes
+  la segunda línea se veía apagada); sólo las diferencia un matiz de color mínimo
+  (frío/cálido) (`src/sections/Hero.css`).
+- **2026-09-12 — Video del hero reubicado.** La tarjeta del video de lanzamiento
+  pasó de estar pegada abajo a la izquierda (tapando la casa y compitiendo con el
+  copy y los CTA) a una tarjeta flotante centrada a la derecha, más compacta
+  (280–340 px de ancho según viewport). El layout lateral se sostiene hasta 900 px
+  de ancho; por debajo, la tarjeta pasa a un bloque propio, centrado y separado
+  del copy (`src/sections/Hero.css`).
+
 ## Accesibilidad y performance
 
 - HTML semántico, `alt` en todas las imágenes, foco visible, navegación por teclado, modal con
