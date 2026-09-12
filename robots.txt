@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /totaltech/
+
+Sitemap: https://elcoati.com.ar/totaltech/sitemap.xml
