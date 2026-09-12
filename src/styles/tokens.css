@@ -1,0 +1,99 @@
+/* =========================================================
+   Design tokens — Netcolor Total Tech
+   Colores tomados del packaging, la pieza "Escudo Térmico Total"
+   y los seis bloques de beneficios del material oficial.
+   ========================================================= */
+:root {
+  /* ---- Marca ---- */
+  --nc-green: #0b7a3c;
+  --nc-green-deep: #00672a;
+  --nc-green-soft: #46952b;
+  --tt-blue: #1793cf;
+  --tt-blue-deep: #0067a6;
+  --tt-sky: #009ee2;
+  --tt-sky-pale: #cfeafb;
+  --tt-yellow: #f6a500;
+  --tt-yellow-deep: #df9c00;
+  --tt-orange: #da3610;
+  --tt-red: #e20c08;
+
+  /* ---- Neutros ---- */
+  --ink: #06111f;
+  --ink-2: #0b1a2e;
+  --ink-3: #12243d;
+  --white: #ffffff;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --line: rgba(6, 17, 31, 0.1);
+  --line-inverse: rgba(255, 255, 255, 0.14);
+  --text: #0b1a2e;
+  --text-2: #4a5a70;
+  --text-inverse: #ffffff;
+  --text-inverse-2: rgba(255, 255, 255, 0.72);
+  --glass: rgba(6, 17, 31, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.16);
+
+  /* ---- Tipografía ---- */
+  --font-display: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-text: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --fs-hero: clamp(2rem, 0.9rem + 4.2vw, 4.6rem);
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.15;
+  --lh-body: 1.6;
+
+  --track-caps: 0.14em;
+
+  /* ---- Radios ---- */
+  --r-frame: 40px;
+  --r-card: 24px;
+  --r-sm: 14px;
+  --r-pill: 999px;
+
+  /* ---- Sombras ---- */
+  --sh-1: 0 1px 2px rgba(6, 17, 31, 0.06), 0 4px 12px rgba(6, 17, 31, 0.06);
+  --sh-2: 0 10px 30px rgba(6, 17, 31, 0.16);
+  --sh-3: 0 30px 80px rgba(6, 17, 31, 0.45);
+
+  /* ---- Espaciado ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --section-y: clamp(4.5rem, 6vw + 1rem, 8rem);
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --frame-gap: clamp(0.5rem, 1.2vw, 1.25rem);
+
+  /* ---- Layout ---- */
+  --container: 1320px;
+  --container-narrow: 900px;
+  --header-h: 76px;
+
+  /* ---- Movimiento ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 600ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --r-frame: 26px;
+    --r-card: 20px;
+    --header-h: 64px;
+  }
+}

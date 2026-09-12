@@ -1,0 +1,170 @@
+# Netcolor · Total Tech — Landing de lanzamiento
+
+Landing oficial de lanzamiento de **Total Tech — Membrana Impermeable Atérmica** (Netcolor).
+Sitio estático (React + Vite + TypeScript + Framer Motion) pensado para publicarse en:
+
+```
+https://elcoati.com.ar/totaltech/
+```
+
+Identidad visual 100 % Netcolor. Contenido técnico tomado exclusivamente de la ficha técnica oficial
+y del material comercial entregado.
+
+**CONTACT EMAIL:** info@elcoati.com.ar
+
+---
+
+## Requisitos
+
+| Herramienta | Uso | Obligatoria |
+|---|---|---|
+| Node.js 20+ (probado con 24 LTS) y npm | desarrollo y build | sí |
+| Python 3.10+ con `pillow`, `numpy`, `pymupdf` | regenerar imágenes / OG / extraer assets del PDF | sólo si se cambian assets |
+| FFmpeg | regenerar videos | sólo si se cambian videos |
+
+## Instalación y comandos
+
+```bash
+npm install          # instala dependencias
+npm run dev          # servidor de desarrollo → http://localhost:5173/totaltech/
+npm run build        # genera el sitio estático en /dist
+npm run preview      # sirve /dist localmente para verificar
+npm run typecheck    # chequeo de tipos
+```
+
+> El servidor de desarrollo también sirve bajo `/totaltech/` (mismo `base` que producción).
+
+## Publicación bajo /totaltech/
+
+1. `npm run build` → se genera la carpeta **`dist/`**.
+2. Subir **todo el contenido** de `dist/` a la carpeta `totaltech/` del hosting, de modo que
+   `https://elcoati.com.ar/totaltech/index.html` exista.
+3. No hace falta ninguna configuración de servidor: es HTML estático. Todas las rutas ya salen
+   con el prefijo `/totaltech/` (ver `base` en `vite.config.ts`).
+4. Si algún día cambiara la URL de publicación, cambiar `base` en `vite.config.ts`, la URL canónica
+   en `index.html` (`canonical`, `og:url`, `og:image`, JSON-LD), `SITE.canonical` en
+   `src/config/site.ts` y `public/robots.txt` / `public/sitemap.xml`.
+
+Recomendado en el hosting: gzip/brotli para `.js`/`.css`, cache largo para `/totaltech/assets/`
+(los bundles llevan hash) y tipo MIME correcto para `.avif`, `.webp`, `.woff2` y `.mp4`.
+
+## Dónde cambiar cada cosa
+
+| Qué | Archivo |
+|---|---|
+| Link **Dónde comprar**, contacto, web oficial | `src/config/site.ts` → `LINKS` |
+| **Teléfono** y **email** | `src/config/site.ts` → `CONTACT` |
+| Redes sociales (Instagram / Facebook / YouTube) | `src/config/site.ts` → `SOCIAL` |
+| Ítems del menú | `src/config/site.ts` → `NAV` |
+| Textos de todas las secciones, beneficios, métodos, superficies, datos rápidos | `src/config/content.ts` |
+| Title, meta description, Open Graph, JSON-LD | `index.html` |
+| Colores, tipografía, radios, sombras, espaciados | `src/styles/tokens.css` |
+| IDs de Google Analytics 4 y Meta Pixel | `src/config/site.ts` → `ANALYTICS` |
+
+### Ficha técnica
+
+El PDF oficial está copiado sin modificaciones en
+`public/assets/documents/total-tech-ficha-tecnica.pdf` (se sirve como
+`/totaltech/assets/documents/total-tech-ficha-tecnica.pdf`). Para actualizarlo, reemplazar el
+archivo con el mismo nombre.
+
+### Videos
+
+`public/assets/video/`
+
+| Archivo | Uso |
+|---|---|
+| `lanzamiento-loop.mp4` | loop del hero (sin audio, autoplay) en desktop/tablet |
+| `lanzamiento-loop-mobile.mp4` | loop del hero en pantallas ≤ 767 px (más liviano) |
+| `lanzamiento.mp4` | video de lanzamiento con audio (modal) |
+| `aplicacion.mp4` | video de aplicación con audio (sección Aplicación) |
+| `lanzamiento-poster-576w.*`, `aplicacion-poster-576w.*` | posters |
+
+Para regenerarlos desde los originales (`Video Home Lanzamiento.mp4`, `Video Aplicación.mp4` en la
+raíz del proyecto): `bash scripts/optimize-video.sh` (requiere FFmpeg; si no está en PATH,
+`FFMPEG_BIN=/ruta/a/bin bash scripts/optimize-video.sh`) y luego `python scripts/optimize-images.py`
+para los posters.
+
+### Imágenes
+
+Todas las imágenes web viven en `public/assets/` (AVIF + WebP + fallback, varios anchos) y se
+generan con `python scripts/optimize-images.py` a partir de `assets-source/` (originales extraídos
+del PDF de materiales con `python scripts/extract-assets.py`).
+
+Para **reemplazar una imagen** (por ejemplo la foto real del balde): poner el archivo nuevo en
+`assets-source/<carpeta>/<mismo-nombre>` y volver a correr `python scripts/optimize-images.py`.
+
+> **Packshots:** las fotos de producto actuales son los renders oficiales incluidos en el PDF de
+> materiales (marcados “DEBE SER FOTO REAL”). Cuando exista la fotografía real, reemplazar
+> `assets-source/product/total-tech-4l.png`, `total-tech-20l.png` y `total-tech-4l-34.png`
+> (PNG con fondo transparente) y regenerar.
+
+Imagen Open Graph (1200×630): `python scripts/build-og.py` → `public/assets/social/og-total-tech.jpg`.
+
+## Analítica (GA4 y Meta Pixel)
+
+En `src/config/site.ts`:
+
+```ts
+export const ANALYTICS = {
+  GA_MEASUREMENT_ID: '',   // p. ej. 'G-XXXXXXXXXX'
+  META_PIXEL_ID: '',       // p. ej. '1234567890'
+}
+```
+
+Con los IDs vacíos **no se carga ningún script**. Al completarlos se inyectan gtag.js / fbevents.js
+y se envían estos eventos (`src/utils/analytics.ts`):
+
+- `click_donde_comprar` (header, hero, menú, cierre, footer)
+- `click_ficha_tecnica` (ver / descargar)
+- `click_contacto` (email, teléfono, redes)
+- `play_video_lanzamiento`
+- `play_video_aplicacion`
+
+## Estructura
+
+```
+index.html                 SEO, OG, JSON-LD, preloads
+vite.config.ts             base: '/totaltech/'
+public/
+  favicon.png, apple-touch-icon.png, robots.txt, sitemap.xml
+  assets/
+    brand/                 logo Netcolor (blanco), logotipo Total Tech, Escudo Térmico Total
+    product/               packshots 4 L / 20 L (alpha)
+    campaign/              casa verano/invierno (panorámica, apaisada, vertical)
+    video/                 mp4 optimizados + posters
+    application/           fotos e iconos de métodos de aplicación
+    surfaces/              superficies de aplicación
+    documents/             ficha técnica PDF
+    social/                imagen Open Graph
+    fonts/                 Manrope + Inter (woff2, self-hosted)
+src/
+  config/site.ts           links, contacto, redes, analítica, menú
+  config/content.ts        copy y datos
+  styles/tokens.css        design tokens
+  styles/global.css        reset, tipografía, botones, utilidades
+  components/              Header, Reveal, Picture, VideoModal
+  sections/                Hero, Technology, Benefits, Application, Surfaces, TechnicalInfo, FinalCta, Footer
+  hooks/                   useReducedMotion, useScrollTo, useLockBody
+  utils/                   assets (rutas con base), analytics
+scripts/
+  extract-assets.py        extrae assets del PDF de materiales → assets-source/
+  optimize-images.py       genera AVIF/WebP/fallback → public/assets/
+  optimize-video.sh        genera MP4 optimizados y posters
+  build-og.py              genera la imagen Open Graph
+assets-source/             originales extraídos (fuente de los assets web)
+```
+
+## Accesibilidad y performance
+
+- HTML semántico, `alt` en todas las imágenes, foco visible, navegación por teclado, modal con
+  focus trap y `Esc`, `prefers-reduced-motion` (sin autoplay: se muestra poster + play).
+- Imágenes con `srcset`/`sizes`, AVIF/WebP, dimensiones fijas (CLS 0), hero con `preload` y
+  `fetchpriority="high"`; videos con `preload="metadata"` (hero) y `preload="none"` (aplicación).
+- Fuentes self-hosted (subset latin, variables) con `font-display: swap`.
+
+## Fuentes de información
+
+- `TotalTech Ficha técnica.pdf` (datos técnicos: manda sobre cualquier otra fuente).
+- `Material Imagenes e info.pdf` (piezas comerciales: casa verano/invierno, beneficios, métodos, superficies, especificaciones).
+- Web oficial (netcolor.com.ar → elcoati.com.ar): URL de Dónde comprar, teléfono y redes.

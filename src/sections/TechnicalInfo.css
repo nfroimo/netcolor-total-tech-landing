@@ -1,0 +1,133 @@
+.techinfo {
+  background: var(--bg);
+  padding-top: 0;
+}
+.techinfo__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(2rem, 4vw, 4rem);
+  border-radius: var(--r-frame);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-1);
+  overflow: hidden;
+  position: relative;
+}
+.techinfo__card::before {
+  content: '';
+  position: absolute;
+  right: -10%;
+  top: -30%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(23, 147, 207, 0.16), transparent 65%);
+  pointer-events: none;
+}
+.techinfo__copy {
+  position: relative;
+  display: grid;
+  gap: var(--sp-4);
+}
+.techinfo__eyebrow {
+  color: var(--tt-blue);
+}
+.techinfo__title {
+  max-width: 16ch;
+}
+
+.techinfo__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-5);
+  margin: var(--sp-3) 0 var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+.spec dt {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.spec dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-base);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.techinfo__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+/* ---- Presentaciones ---- */
+.techinfo__visual {
+  position: relative;
+}
+.techinfo__products {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  min-height: 320px;
+}
+.techinfo__product {
+  position: relative;
+  filter: drop-shadow(0 24px 34px rgba(6, 17, 31, 0.28));
+}
+.techinfo__product--20 {
+  width: min(64%, 320px);
+  z-index: 1;
+}
+.techinfo__product--4 {
+  width: min(46%, 230px);
+  margin-left: -12%;
+  margin-bottom: 2%;
+  z-index: 2;
+}
+.techinfo__product figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: -0.6rem;
+  transform: translateX(-50%);
+  padding: 0.3em 0.9em;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: var(--sh-1);
+}
+
+@media (max-width: 1023px) {
+  .techinfo__card {
+    grid-template-columns: 1fr;
+  }
+  .techinfo__visual {
+    order: -1;
+  }
+  .techinfo__products {
+    min-height: 0;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .techinfo__title {
+    max-width: none;
+  }
+}
+@media (max-width: 599px) {
+  .techinfo__specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,35 @@
+# Dependencias y build
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-*.log*
+pnpm-debug.log*
+*.log
+
+# Entorno / secretos
+.env
+.env.*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Materiales originales entregados por el cliente (pesados; se conservan fuera del repo).
+# Los assets web derivados viven en public/assets/.
+/Video Home Lanzamiento.mp4
+/Video Aplicación.mp4
+/Video frame.mp4
+/videoframe_807.png
+/Material Imagenes e info.pdf
+/assets-source/video/
+
+# Config local del editor/agente
+.claude/

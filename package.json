@@ -1,0 +1,30 @@
+{
+  "name": "netcolor-total-tech-landing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing oficial de lanzamiento de Total Tech — Membrana Impermeable Atérmica (Netcolor)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "assets:extract": "python scripts/extract-assets.py",
+    "assets:images": "python scripts/optimize-images.py",
+    "assets:video": "bash scripts/optimize-video.sh",
+    "assets:og": "python scripts/build-og.py"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.12",
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.5"
+  }
+}

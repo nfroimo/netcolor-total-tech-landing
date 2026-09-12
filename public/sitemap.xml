@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://elcoati.com.ar/totaltech/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://elcoati.com.ar/totaltech/assets/social/og-total-tech.jpg</image:loc>
+      <image:title>Total Tech — Membrana Impermeable Atérmica | Netcolor</image:title>
+    </image:image>
+  </url>
+</urlset>

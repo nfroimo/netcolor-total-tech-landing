@@ -1,0 +1,10 @@
+# Normaliza finales de línea (LF en el repo) y marca binarios
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.mp4 binary
+*.pdf binary
+*.woff2 binary
