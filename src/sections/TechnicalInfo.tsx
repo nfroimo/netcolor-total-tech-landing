@@ -56,6 +56,24 @@ export function TechnicalInfo() {
         </div>
 
         <Reveal className="techinfo__visual" y={30} amount={0.2}>
+          <picture className="techinfo__seal">
+            <source
+              type="image/webp"
+              srcSet={`${asset('assets/brand/garantia-15-anios-320w.webp')} 320w, ${asset('assets/brand/garantia-15-anios-640w.webp')} 640w`}
+              sizes="(max-width: 1023px) 88px, 120px"
+            />
+            <img
+              src={asset('assets/brand/garantia-15-anios-320w.png')}
+              srcSet={`${asset('assets/brand/garantia-15-anios-320w.png')} 320w, ${asset('assets/brand/garantia-15-anios-640w.png')} 640w`}
+              sizes="(max-width: 1023px) 88px, 120px"
+              alt="Garantía de 15 años de Total Tech"
+              width={320}
+              height={320}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          </picture>
           <div className="techinfo__products">
             <figure className="techinfo__product techinfo__product--20">
               <Picture

@@ -1,0 +1,131 @@
+.demos {
+  background: var(--bg);
+}
+.demos__eyebrow {
+  color: var(--tt-blue);
+}
+.demos__head {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+/* Ancho acotado: con videos verticales, tarjetas más anchas no entrarían en la pantalla. */
+.demos__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+/* ---- Tarjeta: el botón cubre toda la tarjeta con su ::after ---- */
+.demos__card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-1);
+  overflow: hidden;
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+.demos__card:hover {
+  box-shadow: var(--sh-2);
+}
+.demos__card:has(.demos__cta:focus-visible) {
+  outline: 3px solid var(--tt-yellow);
+  outline-offset: 3px;
+}
+
+.demos__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--ink);
+}
+.demos__frame picture,
+.demos__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.demos__card:hover .demos__frame img {
+  transform: scale(1.03);
+}
+.demos__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 17, 31, 0) 55%, rgba(6, 17, 31, 0.35) 100%);
+  pointer-events: none;
+}
+.demos__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.demos__card:hover .demos__play {
+  transform: scale(1.08);
+}
+
+.demos__body {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--sp-2);
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+}
+.demos__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  letter-spacing: -0.01em;
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+.demos__text {
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.demos__cta {
+  margin-top: var(--sp-3);
+}
+/* Sin transform en hover: si no, el botón pasaría a contener su ::after y el área tocable se achicaría. */
+.demos__cta:hover,
+.demos__cta:active {
+  transform: none;
+}
+.demos__card:hover .demos__cta {
+  --btn-bd: var(--ink);
+}
+.demos__cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--r-card);
+}
+
+@media (max-width: 767px) {
+  .demos__grid {
+    grid-template-columns: minmax(0, 1fr);
+    /* Cada tarjeta (video 9:16 + textos) entra completa en la pantalla del celular. */
+    max-width: 300px;
+    margin-inline: auto;
+  }
+}

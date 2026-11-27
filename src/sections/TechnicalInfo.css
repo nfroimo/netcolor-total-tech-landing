@@ -71,6 +71,19 @@
 .techinfo__visual {
   position: relative;
 }
+/* ---- Sello de garantía (informativo, sin interacción) ---- */
+.techinfo__seal {
+  display: block;
+  width: 120px;
+  margin: 0 0 var(--sp-5) auto;
+  pointer-events: none;
+  user-select: none;
+}
+.techinfo__seal img {
+  width: 100%;
+  height: auto;
+}
+
 .techinfo__products {
   position: relative;
   display: flex;
@@ -124,6 +137,11 @@
   }
   .techinfo__title {
     max-width: none;
+  }
+  /* Alineado al borde derecho del grupo de envases (máx. 480px, centrado). */
+  .techinfo__seal {
+    width: 88px;
+    margin: 0 max(0px, calc((100% - 480px) / 2)) var(--sp-4) auto;
   }
 }
 @media (max-width: 599px) {

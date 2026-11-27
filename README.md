@@ -63,6 +63,9 @@ npm run typecheck    # chequeo de tipos
 
 > El servidor de desarrollo también sirve bajo `/totaltech/` (mismo `base` que producción).
 
+> Nota Windows/PowerShell: si aparece el error "la ejecución de scripts está deshabilitada"
+> al correr `npm`, usar `npm.cmd` en su lugar (por ejemplo `npm.cmd run preview`).
+
 ## Publicación bajo /totaltech/
 
 1. `npm run build` → se genera la carpeta **`dist/`**.
@@ -108,11 +111,39 @@ archivo con el mismo nombre.
 | `lanzamiento.mp4` | video de lanzamiento con audio (modal) |
 | `aplicacion.mp4` | video de aplicación con audio (sección Aplicación) |
 | `lanzamiento-poster-576w.*`, `aplicacion-poster-576w.*` | posters |
+| `demo-agua.mp4`, `demo-hielo.mp4`, `demo-huevo.mp4` | demostraciones con audio (sección "Total Tech en acción", modal) |
+| `demo-agua-poster.*`, `demo-hielo-poster.*`, `demo-huevo-poster.*` | miniaturas de las demostraciones (WebP + JPG) |
 
 Para regenerarlos desde los originales (`Video Home Lanzamiento.mp4`, `Video Aplicación.mp4` en la
 raíz del proyecto): `bash scripts/optimize-video.sh` (requiere FFmpeg; si no está en PATH,
 `FFMPEG_BIN=/ruta/a/bin bash scripts/optimize-video.sh`) y luego `python scripts/optimize-images.py`
 para los posters.
+
+#### Videos de demostración
+
+Originales entregados por el cliente (no están en el repo): `Hidro repelencia.mp4` (1080×1920),
+`TOTAL TECH HIELO (1).mp4` (480×860) y `TOTAL TECH PRUEBA HUEVO.mp4` (1080×1920), todos HEVC.
+Las versiones web son H.264 + AAC 128 kbps estéreo, duración completa, y quedan en **9:16 exacto**
+para que el modal (`object-fit: cover`) no recorte nada:
+
+```bash
+COMMON="-c:v libx264 -preset slow -profile:v high -level 4.0 -pix_fmt yuv420p -r 30 -c:a aac -b:a 128k -ac 2 -movflags +faststart"
+ffmpeg -i "Hidro repelencia.mp4" -vf "scale=720:1280:flags=lanczos,setsar=1" -crf 25 -maxrate 3500k -bufsize 7000k $COMMON public/assets/video/demo-agua.mp4
+ffmpeg -i "TOTAL TECH HIELO (1).mp4" -vf "pad=486:864:3:2:black,setsar=1" -crf 22 $COMMON public/assets/video/demo-hielo.mp4   # resolución nativa + bandas mínimas
+ffmpeg -i "TOTAL TECH PRUEBA HUEVO.mp4" -vf "scale=720:1280:flags=lanczos,setsar=1" -crf 22 $COMMON public/assets/video/demo-huevo.mp4
+```
+
+Posters: un fotograma del planteo de cada prueba (agua 12,5 s · hielo 17,5 s · huevo 24 s), con el
+mismo filtro de escala/pad, exportado a JPG y WebP con el nombre `demo-<prueba>-poster.*`.
+
+### Sello "Garantía 15 años"
+
+`public/assets/brand/garantia-15-anios-{320,640}w.{png,webp}` (fondo transparente). Se extrajo del
+sello vectorial de la etiqueta oficial del balde de 20 L (`TOTAL TECH 20L_GREIF-IML.pdf`),
+renderizado en alta resolución con PyMuPDF; sólo se volvió transparente el blanco exterior al
+círculo (los blancos internos del diseño se conservan). No se redibujó ni se cambiaron colores.
+Se muestra en la sección de información técnica, sobre el grupo de envases
+(`src/sections/TechnicalInfo.tsx`, clases `.techinfo__seal`).
 
 ### Imágenes
 
@@ -158,7 +189,7 @@ vite.config.ts             base: '/totaltech/'
 public/
   favicon.png, apple-touch-icon.png, robots.txt, sitemap.xml
   assets/
-    brand/                 logo Netcolor (blanco), logotipo Total Tech, Escudo Térmico Total
+    brand/                 logo Netcolor (blanco), logotipo Total Tech, Escudo Térmico Total, sello Garantía 15 años
     product/               packshots 4 L / 20 L (alpha)
     campaign/              casa verano/invierno (panorámica, apaisada, vertical)
     video/                 mp4 optimizados + posters
@@ -173,7 +204,7 @@ src/
   styles/tokens.css        design tokens
   styles/global.css        reset, tipografía, botones, utilidades
   components/              Header, Reveal, Picture, VideoModal
-  sections/                Hero, Technology (incluye los 6 beneficios), Application, Surfaces, TechnicalInfo, FinalCta, Footer
+  sections/                Hero, Technology (incluye los 6 beneficios), Application, Surfaces, TechnicalInfo, Demos, FinalCta, Footer
   hooks/                   useReducedMotion, useScrollTo, useLockBody
   utils/                   assets (rutas con base), analytics
 scripts/
@@ -218,13 +249,27 @@ Ajustes hechos después de la primera entrega (ver `git log` para el detalle com
   `innerHTML`/`eval`, analítica sólo con IDs estáticos hacia dominios
   oficiales (hoy desactivada). Se activaron las alertas de Dependabot del
   repo, que estaban deshabilitadas.
+- **2026-11-27 — Sección "Total Tech en acción".** Nueva sección entre la ficha
+  técnica y el cierre (`src/sections/Demos.tsx` / `Demos.css`, clases `.demos*`) con
+  tres demostraciones: la prueba del agua, del hielo y del huevo. Tres tarjetas en
+  fila en escritorio y una columna en celular (sin carrusel), con miniatura real y
+  botón "Ver demostración". Cada video se abre en el `VideoModal` existente (sin
+  modificarlo), con controles y audio; no hay autoplay, el MP4 sólo se descarga al
+  abrirlo, se pausa apenas se cierra y el foco vuelve a la tarjeta. No se agregó al
+  menú ni envía eventos de analítica.
+- **2026-11-27 — Sello "Garantía 15 años".** Se incorporó el sello oficial en la
+  sección de información técnica, como distintivo secundario sobre el grupo de
+  envases (120 px en escritorio, 88 px en celular), sin interacción y con `alt`
+  "Garantía de 15 años de Total Tech" (ver "Sello Garantía 15 años" arriba).
 
 ## Accesibilidad y performance
 
 - HTML semántico, `alt` en todas las imágenes, foco visible, navegación por teclado, modal con
   focus trap y `Esc`, `prefers-reduced-motion` (sin autoplay: se muestra poster + play).
 - Imágenes con `srcset`/`sizes`, AVIF/WebP, dimensiones fijas (CLS 0), hero con `preload` y
-  `fetchpriority="high"`; videos con `preload="metadata"` (hero) y `preload="none"` (aplicación).
+  `fetchpriority="high"`; videos con `preload="metadata"` (hero) y `preload="none"` (aplicación);
+  los videos de demostración no existen en el DOM hasta que se abre el modal (la carga inicial
+  sólo trae las miniaturas, con `loading="lazy"`).
 - Fuentes self-hosted (subset latin, variables) con `font-display: swap`.
 
 ## Fuentes de información

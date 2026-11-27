@@ -6,6 +6,7 @@ import { Technology } from './sections/Technology'
 import { Application } from './sections/Application'
 import { Surfaces } from './sections/Surfaces'
 import { TechnicalInfo } from './sections/TechnicalInfo'
+import { Demos } from './sections/Demos'
 import { FinalCta } from './sections/FinalCta'
 import { Footer } from './sections/Footer'
 import { initAnalytics } from './utils/analytics'
@@ -24,6 +25,7 @@ export default function App() {
         <Application />
         <Surfaces />
         <TechnicalInfo />
+        <Demos />
         <FinalCta />
       </main>
       <Footer />
